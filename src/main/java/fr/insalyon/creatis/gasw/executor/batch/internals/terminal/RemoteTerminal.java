@@ -65,10 +65,10 @@ public class RemoteTerminal {
 
         try {
             session = client.connect(cred.getUsername(), cred.getHost(), cred.getPort())
-                    .verify(config.getOptions().getSshEventTimeout(), TimeUnit.SECONDS)
+                    .verify(config.getOptions().getCommandExecutionTimeout(), TimeUnit.MILLISECONDS)
                     .getClientSession();
 
-            session.auth().verify(config.getOptions().getSshEventTimeout(), TimeUnit.SECONDS);
+            session.auth().verify(config.getOptions().getCommandExecutionTimeout(), TimeUnit.MILLISECONDS);
 
         } catch (IOException e) {
             log.error("Failed to connect to ssh!");
